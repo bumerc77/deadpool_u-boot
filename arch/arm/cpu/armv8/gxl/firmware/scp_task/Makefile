@@ -42,6 +42,7 @@ VPATH_LIST=     $(buildsrc)/$(BOARDDIR)
 VPATH_LIST:=$(VPATH_LIST:%=%/firmware/scp_task/)
 
 CFLAGS=$(CFLAGS_CPU) $(CFLAGS_WARN) $(VPATH_LIST:%=-I%) $(CFLAGS_INCLUDE) $(CFLAGS_FPU-y)
+CFLAGS += -fno-tree-loop-distribute-patterns
 ASFLAGS= -gdwarf2 -mcpu=$(ARM_CPU)
 DUMP_FLAGS = -D -x
 
